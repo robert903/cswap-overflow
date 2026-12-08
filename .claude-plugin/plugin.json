@@ -1,0 +1,12 @@
+{
+  "name": "cswap-overflow",
+  "version": "0.1.0",
+  "description": "Requires cswap (claude-swap) with two or more Claude accounts. Before token-heavy work, asks whether to run it as a subagent-style worker on your other cswap account or continue here, then runs the worker headless with `cswap run` and reads its report back. Your session never switches accounts, so it keeps its context and prompt cache.",
+  "author": {
+    "name": "robert903"
+  },
+  "homepage": "https://github.com/robert903/cswap-overflow",
+  "repository": "https://github.com/robert903/cswap-overflow",
+  "license": "MIT",
+  "keywords": ["cswap", "claude-swap", "multiple-accounts", "subagent", "offload", "quota", "usage-limits"]
+}

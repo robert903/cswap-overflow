@@ -1,0 +1,86 @@
+# cswap-overflow: tools a worker can never use. One Claude Code permission rule per line,
+# passed to the worker as --disallowedTools. Lines starting with # are comments.
+#
+# A worker runs with permissions bypassed and can't ask anyone anything, so tools that
+# reach people, other sessions or live systems are blocked here. The worker contract
+# covers the rest. Don't edit this file for your own tools: it is replaced when the plugin
+# updates. Put them in ~/.cswap-overflow/deny.txt (see the end of this file).
+
+# Claude Code tools that reach other sessions or schedule work
+SendMessage
+PushNotification
+RemoteTrigger
+CronCreate
+CronDelete
+ScheduleWakeup
+
+# Claude Code tools that publish to claude.ai (artifacts, claude.ai/design).
+# Not every build has them; a rule for a tool that isn't there does nothing.
+Artifact
+ArtifactComments
+ArtifactData
+DesignSync
+
+# claude.ai connectors belong to the account the worker runs on and talk to live
+# services. These block their write tools by name and leave their read tools.
+mcp__claude_ai_*__*send*
+mcp__claude_ai_*__*schedule*
+mcp__claude_ai_*__*create*
+mcp__claude_ai_*__*update*
+mcp__claude_ai_*__*delete*
+mcp__claude_ai_*__*_add_*
+mcp__claude_ai_*__*upload*
+mcp__claude_ai_*__*remove*
+mcp__claude_ai_*__*reply*
+mcp__claude_ai_*__*forward*
+mcp__claude_ai_*__*publish*
+mcp__claude_ai_*__*share*
+mcp__claude_ai_*__*invite*
+mcp__claude_ai_*__*archive*
+mcp__claude_ai_*__*write*
+# Claude Docs: batch edits a doc
+mcp__claude_ai_Claude_Docs__batch
+
+# git and GitHub. *git*push* also blocks `git stash push`.
+Bash(*git*push*)
+Bash(*gh pr create*)
+Bash(*gh pr merge*)
+Bash(*gh pr comment*)
+Bash(*gh pr review*)
+Bash(*gh pr edit*)
+Bash(*gh issue create*)
+Bash(*gh issue comment*)
+Bash(*gh issue edit*)
+Bash(*gh release create*)
+Bash(*gh repo create*)
+Bash(*gh repo delete*)
+Bash(*gh repo edit*)
+
+# Package publishing (*npm publish* also matches pnpm publish and yarn npm publish)
+Bash(*npm publish*)
+Bash(*yarn publish*)
+
+# Deploys
+Bash(*vercel*--prod*)
+Bash(*wrangler*deploy*)
+Bash(*netlify*deploy*--prod*)
+Bash(*fly deploy*)
+Bash(*flyctl deploy*)
+Bash(*firebase*deploy*)
+
+# cswap: a worker must never switch, add, remove or log out accounts
+Bash(*cswap *)
+Bash(*claude-swap *)
+
+# ---------------------------------------------------------------------------------------
+# Your own MCP servers' write tools go in ~/.cswap-overflow/deny.txt, in the same format.
+# overflow.py adds that file to this list on every launch. `*` works anywhere in a name.
+# Examples, with <server> as the name in `claude mcp list`:
+#
+#   mcp__<server>__create_*
+#   mcp__<server>__update_*
+#   mcp__<server>__delete_*
+#
+# A whole server, read tools included:
+#
+#   mcp__<server>__*

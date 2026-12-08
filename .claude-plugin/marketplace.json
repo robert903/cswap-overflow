@@ -1,0 +1,14 @@
+{
+  "name": "cswap-overflow",
+  "description": "cswap-overflow: run token-heavy work on your other cswap (claude-swap) account as a subagent-style worker, without switching this session's account.",
+  "owner": {
+    "name": "robert903"
+  },
+  "plugins": [
+    {
+      "name": "cswap-overflow",
+      "source": "./",
+      "description": "Requires cswap (claude-swap) with two or more Claude accounts. Runs token-heavy work as a headless worker on your other account with `cswap run` and reads its report back, so this session keeps its context and prompt cache."
+    }
+  ]
+}
